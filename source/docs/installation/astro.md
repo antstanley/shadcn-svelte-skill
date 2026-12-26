@@ -2,7 +2,13 @@
 
 How to setup shadcn-svelte in an Astro project.
 
-### Create project
+### [Epicenter](https://github.com/EpicenterHQ/epicenter)
+
+[Local-first, open source apps](https://github.com/EpicenterHQ/epicenter)
+
+[Special Sponsor](https://github.com/EpicenterHQ/epicenter)
+
+### [Create project](#create-project)
 
 Start by creating a new Astro project:
 
@@ -18,7 +24,7 @@ npm create astro@latest
 bun create astro@latest
 ```
 
-### Configure your Astro project
+### [Configure your Astro project](#configure-your-astro-project)
 
 You will be asked a few questions to configure your project:
 
@@ -33,7 +39,7 @@ Yes
 Yes/No
 ```
 
-### Add Svelte to your project
+### [Add Svelte to your project](#add-svelte-to-your-project)
 
 Install Svelte using the Astro CLI:
 
@@ -51,7 +57,7 @@ bun x astro add svelte
 
 Answer `Yes` to all the question prompted by the CLI when installing Svelte.
 
-### Add TailwindCSS to your project
+### [Add TailwindCSS to your project](#add-tailwindcss-to-your-project)
 
 Add Tailwind CSS using the Astro CLI:
 
@@ -69,7 +75,30 @@ bun x astro add tailwind
 
 Answer `Yes` to all the question prompted by the CLI when installing TailwindCSS.
 
-### Import the global CSS file
+### [Troubleshoot Svelte library imports](#troubleshoot-svelte-library-imports)
+
+The Svelte integration normally handles Svelte library dependencies automatically. If your Astro build reports `ERR_UNKNOWN_FILE_EXTENSION` for a `.svelte` file from a dependency, add that package to `vite.resolve.noExternal` in your `astro.config.mjs`. For example:
+
+astro.config.mjs
+
+```js
+import { defineConfig } from "astro/config";
+import svelte from "@astrojs/svelte";
+import tailwindcss from "@tailwindcss/vite";
+export default defineConfig({
+  integrations: [svelte()],
+  vite: {
+    plugins: [tailwindcss()],
+    resolve: {
+      noExternal: ["@lucide/svelte", "bits-ui", "runed", "svelte-toolbelt"],
+    },
+  },
+});
+```
+
+Keep your existing integrations and Vite plugins. Add only the dependencies named in the error; the list above covers common shadcn-svelte dependencies. Astro 6 and later use Vite environments for rendering, so use `vite.resolve.noExternal` for this workaround.
+
+### [Import the global CSS file](#import-the-global-css-file)
 
 Import the `global.css` file in the `src/pages/index.astro` file:
 
@@ -81,7 +110,7 @@ import "../styles/global.css";
 ---
 ```
 
-### Setup path aliases
+### [Setup path aliases](#setup-path-aliases)
 
 Add the following code to the `tsconfig.json` file to resolve paths:
 
@@ -103,7 +132,7 @@ tsconfig.json
 
 If needed, adapt the path aliases to your specific needs ([learn more about it](https://docs.astro.build/en/guides/aliases/)).
 
-### Run the CLI
+### [Run the CLI](#run-the-cli)
 
 Run the `shadcn-svelte` init command to setup your project:
 
@@ -119,7 +148,7 @@ npx shadcn-svelte@latest init
 bun x shadcn-svelte@latest init
 ```
 
-### Configure components.json
+### [Configure components.json](#configure-componentsjson)
 
 You will be asked a few questions to configure `components.json`:
 
@@ -133,7 +162,7 @@ Configure the import alias for hooks:  $lib/hooks
 Configure the import alias for ui:  $lib/components/ui
 ```
 
-### That's it
+### [That's it](#thats-it)
 
 You can now start adding components to your project.
 
